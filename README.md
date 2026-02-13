@@ -1,40 +1,18 @@
-📌 Deskripsi Proyek
-Sistem ini mengimplementasikan alur deteksi dan pencocokan fitur secara manual untuk menggabungkan dua gambar yang memiliki area tumpang tindih (overlap). Komponen utama yang digunakan adalah:
-+2
+# Image Stitching Panorama menggunakan SIFT & Homography
 
+Proyek ini merupakan implementasi dari algoritma **Scale-Invariant Feature Transform (SIFT)** untuk menggabungkan dua citra menjadi satu gambar panorama (*Image Stitching*). Proyek ini dikembangkan sebagai tugas **Final Project Mata Kuliah Visi Komputer**.
 
-SIFT (Scale-Invariant Feature Transform): Untuk ekstraksi keypoints dan descriptors yang tahan terhadap perubahan skala dan rotasi.
-+2
+## 📌 Deskripsi Proyek
+Sistem ini melakukan ekstraksi fitur secara otomatis dari dua gambar yang memiliki area tumpang tindih (*overlapping*). Dengan memanfaatkan deskriptor SIFT yang tahan terhadap perubahan skala dan rotasi, sistem mencari titik kecocokan dan melakukan transformasi geometri untuk menyambungkan kedua citra secara presisi.
 
-FLANN Matcher: Untuk melakukan feature matching secara efisien.
+### Fitur Utama:
+* **Deteksi Fitur (SIFT):** Mengekstraksi keypoints yang robust terhadap perubahan sudut pandang.
+* **Feature Matching (FLANN):** Mencocokkan deskriptor antar citra dengan efisiensi tinggi.
+* **RANSAC Homography:** Mengestimasi matriks transformasi sambil membuang titik kecocokan yang salah (*outliers*).
+* **Analisis Komparatif:** Menyertakan perbandingan waktu komputasi antara metode SIFT dan ORB sebagai nilai tambah.
 
-RANSAC Homography: Untuk mengestimasi matriks transformasi dan membuang kecocokan fitur yang salah (outliers).
+## 🛠️ Persyaratan Sistem
+Pastikan Anda telah menginstal pustaka berikut sebelum menjalankan kode:
 
-
-ORB (Oriented FAST and Rotated BRIEF): Sebagai pembanding performa terhadap SIFT.
-+1
-
-🛠️ Persyaratan Teknis
-Proyek ini menggunakan bahasa pemrograman Python dengan beberapa pustaka utama:
-
-
-OpenCV (Library visi komputer utama) 
-
-
-NumPy (Komputasi matriks/array) 
-
-
-Matplotlib (Visualisasi hasil) 
-
-Instalasi
-Instal pustaka yang diperlukan menggunakan pip:
-
-Bash
+```bash
 pip install opencv-python numpy matplotlib
-🚀 Cara Menjalankan
-Pastikan Anda memiliki dua gambar bernama 1.jpeg dan 2.jpeg di direktori yang sama dengan skrip.
-
-Jalankan file Python:
-
-Bash
-python imageStitching.py
